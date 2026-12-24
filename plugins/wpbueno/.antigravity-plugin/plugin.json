@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "wpbueno",
   "displayName": "WPBueno",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Manage your WordPress sites: health, SEO, uptime and security, plus text, image and page edits you preview before they go live.",
   "logo": "assets/logo.svg",
   "author": { "name": "WPBueno", "url": "https://wpbueno.com" },

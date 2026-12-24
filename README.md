@@ -19,8 +19,9 @@ Once connected, your assistant can:
 
 New templates and layout changes come later.
 
-**Nothing goes live until you click Apply in WPBueno.** The assistant can draft and revise changes,
-but it cannot apply or revert them, run a scan, or see passwords and API keys.
+**Nothing goes live until you apply it.** The assistant drafts and revises changes in a preview;
+when you're happy, ask it to apply them (it asks you to confirm first) or click Apply in WPBueno.
+Every applied change can be undone. It can't run a scan or see passwords and API keys.
 
 There is no code to run here. Everything points at `https://app.wpbueno.com/mcp` (Streamable HTTP,
 OAuth). The first time you use it, you sign in to WPBueno and approve access. You can revoke it any
@@ -128,12 +129,31 @@ client registration and client ID metadata documents are both supported.
 2. The assistant drafts it and gives you two links: a **live preview** of the page with the change
    applied, and the **change list** in WPBueno.
 3. Ask for revisions until you are happy.
-4. Open the change list in WPBueno and click **Apply**. Only then does your live site change, and
-   WPBueno keeps the change in your history so you can undo it.
+4. Say "apply it" (or click **Apply** in the assistant's card, or in WPBueno). Only then does your
+   live site change, and WPBueno keeps the change in your history. Ask the assistant to undo it, or
+   undo it in WPBueno, at any time. Only the site owner and their Team can apply or undo.
 
 Changing text and images and adding posts and pages need a site connected to WPBueno with WP-Admin
 access. Styling and layout changes are not available through assistants yet; you can make those in
 the WPBueno app.
+
+## How assistants should edit
+
+Your assistant does the reasoning with its own tokens; WPBueno checks each edit against the page and
+drafts it into the preview. The precise editing tools use no WPBueno credits.
+
+1. Find the page with `list_content`, then read it with `get_page` (text blocks with a `block_id`,
+   images with an `image_ref`).
+2. Make the exact edit: `replace_text` (a `block_id`, or `find` with the current text copied exactly),
+   `replace_image`, `add_image`, or `create_post` / `create_page` with a template from
+   `list_templates`.
+3. Pass the `change_list_id` from the first edit to the rest, and show you `preview_url` and
+   `review_url`.
+
+BuenoBot (`create_change`, `revise_change`, `ask_buenobot`, one credit each) is the fallback for vague
+requests. Assistants that support MCP prompts also get `edit-text`, `swap-image` and `new-post`, and the
+full guide is the resource `wpbueno://guide/editing`. In Claude Code, the plugin adds the
+`wordpress-editing` skill with these steps.
 
 ## Tools
 
@@ -157,6 +177,12 @@ Call `list_sites` first, then pass a `site_id` to the others.
 | `revise_change` | Revise a drafted change in plain words. Uses one chat credit |
 | `remove_change_item` | Remove one item from a drafted change list |
 | `get_change_preview` | Status, items and links of a drafted change list |
+| `list_content` | Pages and posts with id, title, URL, template and status |
+| `get_page` | A page's text blocks, images, page builder and template |
+| `list_templates` / `list_media` | Templates in use, and images in the media library |
+| `replace_text` | Replace exact text (or one block's text) on one page |
+| `replace_image` / `add_image` | Swap an image, or add one after a text block, with alt text |
+| `create_post` / `create_page` | A new post or page with an existing template |
 
 ## Links
 
