@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/bueno-icon.png" alt="Bueno, the WPBueno assistant" width="96" height="96">
+  <img src="assets/bueno.png" alt="Bueno, the WPBueno assistant" width="96" height="96">
 </p>
 
 # WPBueno for AI assistants
@@ -16,6 +16,8 @@ Once connected, your assistant can:
   images with alt text.
 - **Add new posts and pages** built from your site's existing templates.
 - **Show you a live preview** of every change it drafts.
+
+New templates and layout changes come later.
 
 **Nothing goes live until you click Apply in WPBueno.** The assistant can draft and revise changes,
 but it cannot apply or revert them, run a scan, or see passwords and API keys.
@@ -104,8 +106,8 @@ client registration and client ID metadata documents are both supported.
    WPBueno keeps the change in your history so you can undo it.
 
 Changing text and images and adding posts and pages need a site connected to WPBueno with WP-Admin
-access. Styling and layout changes are not available through assistants yet; you can make
-those in the WPBueno app.
+access. Styling and layout changes are not available through assistants yet; you can make those in
+the WPBueno app.
 
 ## Tools
 
@@ -124,7 +126,7 @@ Call `list_sites` first, then pass a `site_id` to the others.
 | `list_reports` / `get_report` | Handoff reports for a site |
 | `get_recent_activity` | Recent alerts and activity |
 | `list_changes` | History of changes WPBueno made or proposed, with status |
-| `ask_buenobot` | Ask Bueno about a site. Uses one chat credit |
+| `ask_buenobot` | Ask BuenoBot about a site. On a WP-Admin site it can also draft changes and returns the preview link. Uses one chat credit |
 | `create_change` | Draft a change from a plain request; returns a preview link and a review link. Uses one chat credit |
 | `revise_change` | Revise a drafted change in plain words. Uses one chat credit |
 | `remove_change_item` | Remove one item from a drafted change list |

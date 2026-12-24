@@ -1,6 +1,6 @@
 {
   "name": "wpbueno",
-  "description": "WPBueno for Claude Code: look after the WordPress sites on your WPBueno account and draft changes you preview and apply in WPBueno.",
+  "description": "WPBueno for Claude Code: manage the WordPress sites on your WPBueno account.",
   "owner": {
     "name": "WPBueno",
     "email": "hello@wpbueno.com",
@@ -10,7 +10,7 @@
     {
       "name": "wpbueno",
       "source": "./plugins/wpbueno",
-      "description": "Connects Claude Code to the hosted WPBueno MCP server: scans, uptime, alerts, reports and change history for your WordPress sites, plus text and image edits and new posts and pages from your existing templates, with live previews. Nothing goes live until you click Apply in WPBueno.",
+      "description": "Connects Claude Code to the hosted WPBueno MCP server: scans, uptime, alerts, integrity findings, reports and change history for your WordPress sites, plus text and image edits and new posts and pages drafted into a live preview.",
       "category": "productivity",
       "homepage": "https://app.wpbueno.com/mcp/docs"
     }
