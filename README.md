@@ -6,7 +6,7 @@
 
 [WPBueno](https://wpbueno.com) looks after WordPress and WooCommerce sites: scans, uptime, security
 and SEO checks, and an assistant that makes changes for you. This repository connects the AI
-assistant you already use (Claude, Claude Code, Gemini CLI, Codex, ChatGPT) to the hosted WPBueno
+assistant you already use (Claude, Claude Code, Antigravity, Gemini CLI, Codex, ChatGPT) to the hosted WPBueno
 MCP server.
 
 Once connected, your assistant can:
@@ -33,7 +33,8 @@ Full guide, tool list and limits: <https://app.wpbueno.com/mcp/docs>
 | Assistant | One line |
 |---|---|
 | Claude Code | `/plugin marketplace add theappchefs/wpbueno-mcp` then `/plugin install wpbueno@wpbueno` |
-| Gemini CLI | `gemini extensions install https://github.com/theappchefs/wpbueno-mcp` |
+| Antigravity (personal Google accounts) | `agy mcp add wpbueno https://app.wpbueno.com/mcp` |
+| Gemini CLI (API key or Workspace) | `gemini extensions install https://github.com/theappchefs/wpbueno-mcp` |
 | Codex | `codex mcp add wpbueno --url https://app.wpbueno.com/mcp` |
 | Claude (web, Desktop, mobile) | [Add WPBueno to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=WPBueno&connectorUrl=https%3A%2F%2Fapp.wpbueno.com%2Fmcp) |
 | ChatGPT | Add a custom MCP server with the URL `https://app.wpbueno.com/mcp` (details below) |
@@ -55,7 +56,32 @@ claude mcp add --transport http --scope user wpbueno https://app.wpbueno.com/mcp
 
 Then run `/mcp`, choose `wpbueno`, and sign in.
 
-### Gemini CLI
+### Antigravity (personal Google accounts)
+
+Google replaced Gemini CLI with Antigravity for free-tier and Google One accounts on 18 June 2026.
+
+From the Antigravity CLI:
+
+```bash
+agy mcp add wpbueno https://app.wpbueno.com/mcp
+```
+
+Then type `/mcp`, select `wpbueno` and choose **Authenticate**. Or install this repository as an
+Antigravity plugin:
+
+```bash
+git clone https://github.com/theappchefs/wpbueno-mcp
+agy plugin install ./wpbueno-mcp/plugins/wpbueno
+```
+
+In the Antigravity App: Plugins, Installed, MCP Servers, **+**, **Custom**, paste the URL, leave OAuth
+client on **Automatic**, Add, then Authenticate. If you used the Gemini CLI extension before,
+`agy plugin import gemini` converts it.
+
+### Gemini CLI (API key, Workspace and paid accounts)
+
+Gemini CLI still works with a Gemini API key from Google AI Studio (`GEMINI_API_KEY`), or with a
+company, school or Workspace account that has a Google Cloud project set (`GOOGLE_CLOUD_PROJECT`).
 
 As an extension:
 
