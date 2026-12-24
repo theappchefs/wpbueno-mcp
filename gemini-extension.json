@@ -1,0 +1,11 @@
+{
+  "name": "wpbueno",
+  "version": "1.0.0",
+  "description": "Your WordPress sites in your AI assistant: scans, uptime and reports, plus text and image edits and new posts and pages, each with a live preview. Nothing goes live until you click Apply in WPBueno.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "wpbueno": {
+      "httpUrl": "https://app.wpbueno.com/mcp"
+    }
+  }
+}

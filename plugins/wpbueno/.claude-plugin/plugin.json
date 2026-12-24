@@ -1,0 +1,33 @@
+{
+  "name": "wpbueno",
+  "displayName": "WPBueno",
+  "version": "1.0.0",
+  "description": "Your WordPress sites in your AI assistant: scans, uptime and reports, plus text and image edits and new posts and pages, each with a live preview. Nothing goes live until you click Apply in WPBueno.",
+  "author": {
+    "name": "WPBueno",
+    "email": "hello@wpbueno.com",
+    "url": "https://wpbueno.com"
+  },
+  "homepage": "https://app.wpbueno.com/mcp/docs",
+  "repository": "https://github.com/theappchefs/wpbueno-mcp",
+  "license": "MIT",
+  "keywords": [
+    "wordpress",
+    "woocommerce",
+    "seo",
+    "uptime",
+    "security",
+    "content",
+    "mcp"
+  ],
+  "documentationUrl": "https://app.wpbueno.com/mcp/docs",
+  "supportUrl": "https://wpbueno.com/support",
+  "privacyPolicyUrl": "https://wpbueno.com/privacy",
+  "termsOfServiceUrl": "https://wpbueno.com/terms",
+  "mcpServers": {
+    "wpbueno": {
+      "type": "http",
+      "url": "https://app.wpbueno.com/mcp"
+    }
+  }
+}
